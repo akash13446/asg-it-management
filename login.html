@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Amanat Shah Group</title>
+    <link rel="stylesheet" href="login-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        
+        <div class="login-sidebar">
+            <div class="sidebar-content">
+                <div class="brand-logo-area">
+                    <div class="logo-placeholder">
+                        <span class="logo-text-a">A</span>manat<br>
+                        <span class="logo-text-s">S</span>hah<br>
+                        <span class="logo-text-g">G</span>roup
+                    </div>
+                </div>
+
+                <div class="asg-it-text-only">
+                    ASG IT Department
+                </div>
+
+                <form class="auth-form" action="index.html">
+                    <div class="input-field-wrapper">
+                        <input type="text" placeholder="Username" required autocomplete="off">
+                    </div>
+                    
+                    <div class="input-field-wrapper password-field">
+                        <input type="password" id="login-pass" placeholder="Password" required>
+                        <i class="fa-regular fa-eye toggle-pass-icon" onclick="togglePasswordVisibility()"></i>
+                    </div>
+
+                    <button type="submit" class="submit-login-btn">LOGIN</button>
+                </form>
+
+                <div class="sidebar-footer-links">
+                    <div class="social-networks-vectors">
+                        <a href="#"><i class="fa-brands fa-medium"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                    
+                    <div class="web-domain-address">
+                        <span>— www.asg-bd.com —</span>
+                    </div>
+
+                    <p class="copyright-text-notice">
+                        © Copyright 2026 Amanat Shah Group Ltd. All Rights Reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-banner-wallpaper">
+            <video autoplay loop muted playsinline class="bg-video">
+                <source src="corporate-video.mp4.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="wallpaper-overlay"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('login-pass');
+            const toggleIcon = document.querySelector('.toggle-pass-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.replace('fa-regular', 'fa-solid');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.replace('fa-solid', 'fa-regular');
+            }
+        }
+    </script>
+</body>
+</html>

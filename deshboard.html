@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASG IT Asset Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body class="bg-[#0b0f19] text-slate-200 font-sans">
+
+    <div class="container mx-auto p-6">
+        <header class="flex flex-col md:flex-row justify-between items-center mb-8 border-b border-slate-800 pb-5 gap-4">
+            <div>
+                <h1 class="text-2xl font-bold tracking-wide text-white flex items-center gap-2">
+                    🖥️ ASG IT CLOUD ASSET MANAGEMENT SYSTEM
+                </h1>
+                <p class="text-xs text-emerald-400 mt-1">● Live Connected to Central Database Servers</p>
+            </div>
+            
+            <div class="flex items-center gap-3 w-full md:w-auto">
+                <input type="text" id="search-bar" placeholder="🔍 Search globally across cloud..." class="bg-[#111827] border border-slate-700 rounded-lg px-4 py-2 text-sm w-full md:w-64 focus:outline-none focus:border-blue-500">
+                <button id="export-btn" class="bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded-lg text-sm flex items-center gap-1 cursor-pointer whitespace-nowrap transition">
+                    📊 Download Master Sheet
+                </button>
+            </div>
+        </header>
+
+        <div id="category-folder-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+            </div>
+
+        <div class="mt-8 text-center text-sm text-slate-500">
+            Total Registered Cloud Assets: <span id="total-count" class="text-blue-400 font-bold">0</span> Units
+        </div>
+        <div id="empty-state" class="text-center p-12 text-slate-400 font-semibold hidden"></div>
+    </div>
+
+    <div id="company-page-overlay" class="custom-overlay">
+        <div class="company-page-container bg-[#0b0f19]">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
+                <div class="flex items-center gap-3">
+                    <span id="page-org-badge" class="w-10 h-10 rounded-xl flex items-center justify-center text-xl text-white font-bold">🏢</span>
+                    <h2 id="page-org-title" class="text-xl font-bold text-white tracking-wide">Organization</h2>
+                </div>
+                <button onclick="closeCompanyPage()" class="text-slate-400 hover:text-white text-xl cursor-pointer p-2">&larr; Back to Dashboard</button>
+            </div>
+            <div id="page-devices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                </div>
+        </div>
+    </div>
+
+    <div id="form-modal-overlay" class="custom-overlay flex items-center justify-center p-4">
+        <div class="modal-content">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-5">
+                <h3 id="modal-title-text" class="text-sm font-bold text-white tracking-wide uppercase">Add Record</h3>
+                <button type="button" onclick="closeFormModal()" class="text-slate-400 hover:text-white font-bold cursor-pointer">✕</button>
+            </div>
+            
+            <form id="asset-form" autocomplete="off">
+                <input type="hidden" id="device-category" name="category">
+                <div id="dynamic-fields" class="grid grid-cols-1 gap-4 max-h-[420px] overflow-y-auto pr-2">
+                    </div>
+                <div class="modal-footer">
+    
+    <button type="button" onclick="closeFormModal()" class="mini-btn btn-cancel">
+        <svg style="width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+        Cancel
+    </button>
+    
+    <button type="submit" id="submit-btn" class="mini-btn btn-save">
+        <svg style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+        </svg>
+        Save Asset Record
+    </button>
+</div>
+            </form>
+        </div>
+    </div>
+
+    <div id="database-modal-overlay" class="custom-overlay flex items-center justify-center p-4">
+        <div class="modal-content large-modal">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-5 gap-4">
+                <h3 id="db-modal-title-text" class="text-base font-bold text-white tracking-wide">DATABASE REVIEWS</h3>
+                
+                <button id="modal-export-btn" class="mini-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-1.5 px-4 rounded-md text-xs cursor-pointer border-none flex items-center gap-1 ml-auto transition">
+                    📥 Export This View (.xlsx)
+                </button>
+                <button id="pdf-export-btn" class="mini-btn" style="background: #ef4444; color: white;" onclick="exportDatasetToPDF()">
+    📄 Download PDF
+</button>
+                
+                <button onclick="closeDatabaseModal()" class="text-slate-400 hover:text-white font-bold cursor-pointer text-lg p-1">✕</button>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="styled-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px; text-align: center;">SL</th>
+                            <th>Category</th>
+                            <th>System Serial</th>
+                            <th>User & Identity Details</th>
+                            <th colspan="5">Device Specifications & Features</th>
+                            <th style="text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="asset-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
